@@ -105,7 +105,7 @@ $savedPhotoAbsolute = null; // so we can clean up if the insert fails
 
 try {
 
-    require_once _DIR_ . '/../../../src/db_connection.php';
+    require_once __DIR__ . '/../../src/db_connection.php';
 
     if (!function_exists('getDatabaseConnection')) {
         throw new RuntimeException('Database connection helper was not loaded.');
