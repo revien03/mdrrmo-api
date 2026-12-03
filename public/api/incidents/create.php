@@ -1,15 +1,10 @@
-
 <?php
 declare(strict_types=1);
 
 /**
  * MDRRMO Emergency Reporting API
  * POST /api/incidents/create.php
- *
- * Accepts JSON and FormData requests.
- * Saves emergency reports into public.emergency_incidents.
  */
-
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: https://mdrrmo-constituents-92b5.hatchable.site');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
