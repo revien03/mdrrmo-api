@@ -26,7 +26,7 @@ error_reporting(E_ALL);
 // 1. CORS CONFIGURATION
 // --------------------------------------------------
 
-$allowedOrigin = 'https://mdrrmo-constituents-uxdq.hatchable.site';
+$allowedOrigin = 'https://mdrrmo-constituents-92b5.hatchable.site/';
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
 if ($origin === $allowedOrigin) {
