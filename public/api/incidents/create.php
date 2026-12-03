@@ -53,7 +53,7 @@ try {
      * └── src/
      *     └── db_connection.php
      */
-    require_once __DIR__ . '/../../src/db_connection.php';
+    require_once __DIR__ . '/../../../src/db_connection.php';
 
     if (!function_exists('getDatabaseConnection')) {
         throw new RuntimeException(
