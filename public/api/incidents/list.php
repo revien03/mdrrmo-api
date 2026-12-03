@@ -1,21 +1,10 @@
 <?php
 declare(strict_types=1);
 
-/**
- * MDRRMO Command Center - Incident List API
- * Endpoint: GET /api/incidents/list.php
- *
- * Optional parameters:
- * ?status=reported
- * ?type=Flood
- * ?limit=100
- */
-
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
 /**
  * Return a JSON response.
@@ -66,35 +55,37 @@ try {
      * Go up three directories from this file,
      * then enter src/.
      */
-    $databaseFile = __DIR__ . '/../../../src/db_connection.php';
+   
+$databaseFile = __DIR__ . '/../../../src/db_connection.php';
 
-    if (!is_file($databaseFile)) {
-        throw new RuntimeException(
-            'Database connection file not found: ' . $databaseFile
-        );
-    }
+if (!is_file($databaseFile)) {
+    throw new RuntimeException(
+        'Database connection file not found: ' . $databaseFile
+    );
+}
 
-    if (!is_readable($databaseFile)) {
-        throw new RuntimeException(
-            'Database connection file is not readable.'
-        );
-    }
+if (!is_readable($databaseFile)) {
+    throw new RuntimeException(
+        'Database connection file is not readable.'
+    );
+}
 
-    $databaseFile = __DIR__ . '/../../../src/db_connection.php';
+// Load the database connection file.
+require_once $databaseFile;
 
-    if (!function_exists('getDatabaseConnection')) {
-        throw new RuntimeException(
-            'getDatabaseConnection() was not found.'
-        );
-    }
+if (!function_exists('getDatabaseConnection')) {
+    throw new RuntimeException(
+        'getDatabaseConnection() was not found.'
+    );
+}
 
-    $pdo = getDatabaseConnection();
+$pdo = getDatabaseConnection();
 
-    if (!$pdo instanceof PDO) {
-        throw new RuntimeException(
-            'Invalid database connection.'
-        );
-    }
+if (!$pdo instanceof PDO) {
+    throw new RuntimeException('Invalid database connection.');
+}
+
+
 
     /**
      * Build SQL query.
