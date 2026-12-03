@@ -78,7 +78,7 @@ try {
        );
    }
 
-   require_once $databaseFile;
+   require_once _DIR_ . '/../../../src/db_connection.php';
 
    if (!function_exists('getDatabaseConnection')) {
        throw new RuntimeException(
