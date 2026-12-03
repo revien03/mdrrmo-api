@@ -11,7 +11,7 @@ declare(strict_types=1);
  */
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: https://mdrrmo-api-vy46.onrender.com/api/incidents/create.php');
+header('Access-Control-Allow-Origin: https://mdrrmo-constituents-92b5.hatchable.site');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
 header('Access-Control-Max-Age: 86400');
